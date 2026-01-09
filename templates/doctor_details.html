@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ doctor.name }} - Availability{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="text-primary fw-bold">{{ doctor.name }}</h2>
+    <p class="lead text-muted">{{ doctor.specialization }}</p>
+
+    <h4 class="mt-4">Weekly Availability</h4>
+    <table class="table table-bordered mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>Day</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day, status in doctor.availability.items() %}
+            <tr>
+                <td>{{ day }}</td>
+                <td>
+                    {% if status is string and status == "Unavailable" %}
+                        <span class="badge bg-danger">Not Available</span>
+                    {% else %}
+                        {% set start = status[0] %}
+                        {% set end = status[1] %}
+                        <span class="badge bg-success">
+                            {{ start|datetime("%I:%M %p") }} - {{ end|datetime("%I:%M %p") }}
+                        </span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if status is string and status == "Unavailable" %}
+                        <button class="btn btn-secondary btn-sm" disabled>Not Available</button>
+                    {% else %}
+                        <a href="{{ url_for('book_appointment', doctor_id=doctor._id) }}" 
+                           class="btn btn-success btn-sm">
+                           Book Appointment
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('show_doctors') }}" class="btn btn-secondary mt-3">Back to Doctors</a>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard - {{ doctor.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2 class="text-primary mb-4">Welcome Dr. {{ doctor.name }}</h2>
+
+    <a href="{{ url_for('doctor_logout') }}" class="btn btn-secondary mb-3">Logout</a>
+
+    {% if appointments %}
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Patient Name</th>
+                <th>Patient Email</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Fee (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.patient_name }}</td>
+                <td>{{ appt.patient_email }}</td>
+                <td>{{ appt.date }}</td>
+                <td>{{ appt.time }}</td>
+                <td>{{ appt.fee }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="text-muted">No appointments booked yet.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

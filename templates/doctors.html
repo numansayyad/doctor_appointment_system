@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Doctors - sanjivani+{% endblock %}
+
+{% block content %}
+<div class="text-center py-4 fade-in">
+    <h1 class="display-5 text-primary fw-bold">Our Doctors</h1>
+    <p class="lead text-secondary">Choose from our top specialists to book your appointment</p>
+</div>
+
+<div class="row mt-4">
+    {% for doctor in doctors %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm zoom-in h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title text-dark fw-bold">{{ doctor.name }}</h5>
+                <p class="card-text text-muted">{{ doctor.specialization }}</p>
+                <a href="{{ url_for('doctor_details', doctor_id=doctor._id) }}" class="btn btn-success btn-sm">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
